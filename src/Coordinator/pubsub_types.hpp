@@ -39,8 +39,9 @@ namespace DriftPubSub {
         vector<msg_type> subscribed_msgs;
     };
 
+    //The msg and its associated subscribers
     struct pub_sub_db_t {
-        msg_type publish_msg_id = 0;
+        msg_type msg_id = 0;
 
         vector<shared_ptr<subscriber_db_t>> registered_subscribers;
     };

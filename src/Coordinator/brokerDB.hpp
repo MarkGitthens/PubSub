@@ -17,21 +17,30 @@ namespace DriftPubSub {
                 it will publish 
             */
             publisher_db_t* publisher_register(std::string name, std::vector<msg_type> msgs);
-            bool publisher_unregister(id_type pubId);
+            void publisher_unregister(id_type pubId);
             publisher_db_t* publisher_get(id_type pubId);
-            bool publisher_add_msg(id_type pubId, msg_type msg);
-            bool publisher_remove_msg(id_type pubId, msg_type msg);
+            void publisher_add_msg(id_type pubId, msg_type msg);
+            void publisher_remove_msg(id_type pubId, msg_type msg);
 
             /*
-                Register a new publisher the the publisher_db map given a name and list of msgs
+                Register a new subscriber the the subscriber_db map given a name and list of msgs
                 it will publish 
             */
             subscriber_db_t* subscriber_register(std::string name, std::vector<msg_type> msgs);
-            bool subscriber_unregister(id_type pubId);
+            void subscriber_unregister(id_type pubId);
             subscriber_db_t* subscriber_get(id_type pubId);
-            bool subscriber_add_msg(id_type subId, msg_type msg);
-            bool subscriber_remove_msg(id_type subId, msg_type msg);
+            void subscriber_subscribe_msg(id_type subId, msg_type msg);
+            void subscriber_unsubscribe_msg(id_type subId, msg_type msg);
 
+            /*
+                Register a new msg to the pub_sub_db map given its msg id, and manage
+                the list of subscribers associated with it
+            */
+            pub_sub_db_t* pub_sub_create(msg_type msgId);
+            void pub_sub_delete(msg_type msgId);
+            pub_sub_db_t* pub_sub_get(msg_type msgId);
+            void pub_sub_add_subscriber(msg_type msgId, id_type subId);
+            
         private:
 
 
