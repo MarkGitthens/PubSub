@@ -1,16 +1,16 @@
 #pragma once
 
 #include <cstdint>
-#include <memory>
 #include <string>
-#include <unordered_map>
 #include <vector>
+
+namespace DriftPubSub {
 
 using id_type = std::uint32_t;
 using msg_type = std::uint32_t;
 
 inline constexpr std::size_t MAX_PUBLISHED_MSGS = 32;
-const short MAX_SUBSCRIBED_MSGS = 64;
+inline constexpr std::size_t MAX_SUBSCRIBED_MSGS = 64;
 
 enum ReservedMsgIds {
   HEARTBEAT = 0,
@@ -38,3 +38,5 @@ struct pub_sub_db_t {
 
   std::vector<id_type> registered_subscribers;
 };
+
+} // namespace DriftPubSub
