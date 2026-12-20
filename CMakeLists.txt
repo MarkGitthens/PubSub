@@ -11,7 +11,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(pubsub src/main.cpp)
+add_executable(pubsub src/main.cpp src/Coordinator/brokerDB.cpp)
+target_include_directories(pubsub PRIVATE src)
+target_compile_features(pubsub PRIVATE cxx_std_20)
 
 if(MSVC)
     target_compile_options(pubsub PRIVATE /W4)
