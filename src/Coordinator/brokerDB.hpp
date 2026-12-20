@@ -27,8 +27,8 @@ namespace DriftPubSub {
                 it will publish 
             */
             subscriber_db_t* subscriber_register(std::string name, std::vector<msg_type> msgs);
-            void subscriber_unregister(id_type pubId);
-            subscriber_db_t* subscriber_get(id_type pubId);
+            void subscriber_unregister(id_type subId);
+            subscriber_db_t* subscriber_get(id_type subId);
             void subscriber_subscribe_msg(id_type subId, msg_type msg);
             void subscriber_unsubscribe_msg(id_type subId, msg_type msg);
 
