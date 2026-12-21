@@ -57,7 +57,6 @@ void BrokerDB::publisher_remove_msg(id_type pubId, msg_type msg) {
     return;
 
   pub_entry->second.publish_msgs.erase(msg);
-
 }
 
 // ---------------------------------------------------------------------------
@@ -102,8 +101,8 @@ std::optional<subscriber_db_t> BrokerDB::subscriber_get(id_type subId) const {
   std::shared_lock lock(mutex_);
 
   auto sub_entry = subscriber_db.find(subId);
-  
-  if(sub_entry == subscriber_db.end())
+
+  if (sub_entry == subscriber_db.end())
     return std::nullopt;
   return sub_entry->second;
 }
@@ -113,7 +112,7 @@ void BrokerDB::subscriber_subscribe_msg(id_type subId, msg_type msg) {
 
   auto sub_entry = subscriber_db.find(subId);
 
-  if(sub_entry == subscriber_db.end())
+  if (sub_entry == subscriber_db.end())
     return;
 
   sub_entry->second.subscribed_msgs.emplace(msg);
@@ -136,7 +135,6 @@ void BrokerDB::subscriber_unsubscribe_msg(id_type subId, msg_type msg) {
     pub_entry->second.registered_subscribers.erase(subId);
 
   sub_entry->second.subscribed_msgs.erase(msg);
-  
 }
 
 // ---------------------------------------------------------------------------
