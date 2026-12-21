@@ -34,10 +34,10 @@ struct pub_sub_db_t {
 };
 
 enum broker_msg_type {
-  SUB_TO_broker,
-  broker_TO_SUB,
-  PUB_TO_broker,
-  broker_TO_PUB
+  SUB_TO_BROKER,
+  BROKER_TO_SUB,
+  PUB_TO_BROKER,
+  BROKER_TO_PUB
 };
 
 enum sub_broker_msg_type {
