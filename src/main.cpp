@@ -14,7 +14,7 @@ int main() {
 
   udpServer.mainConnectionLoop(brokerDB,threadPool);
 
-  //The main network thread will
-  std::cout << "Hello, World!\n";
+  std::cout << "Quitting Pub/Sub Broker server" << std::endl;
+
   return 0;
 }
