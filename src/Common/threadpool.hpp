@@ -24,7 +24,20 @@ public:
       }
     } catch (...) {
       stop();
+      //Must join threads here to ensure that thrown exceptions
+      //can me handled instead of causing a forced std::terminate on the 
+      //already started workers.
+      for (auto &t : workers_) {
+        t.join();
+      }
       throw;
+    }
+  }
+  ~ThreadPool() {
+    stop();
+
+    for (auto &t : workers_) {
+      t.join();
     }
   }
 
@@ -33,10 +46,9 @@ public:
   ThreadPool(ThreadPool &&) = delete;
   ThreadPool &operator=(ThreadPool &&) = delete;
 
-  template <class F, class... Args> 
-  auto submit(F &&f, Args &&...args) {
+  template <class F, class... Args> auto submit(F &&f, Args &&...args) {
 
-    using result_type = std::invoke_result<F, Args...>;
+    using result_type = std::invoke_result_t<F, Args...>;
 
     auto task = std::make_shared<std::packaged_task<result_type()>>(
         std::bind(std::forward<F>(f), std::forward<Args>(args)...));
