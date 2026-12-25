@@ -61,8 +61,8 @@ enum broker_msg_priority {
 };
 
 struct broker_msg_header_t {
-  broker_msg_type broker_msg_type;
-  sub_broker_msg_type broker_sub_msg_type;
+  broker_msg_type type;
+  sub_broker_msg_type sub_type;
   msg_type msg_code = 0; //Default to 0 when we are sending broker msgs
   
   union {
@@ -80,4 +80,5 @@ struct broker_message_t {
   std::uint16_t data_buffer_size;
   char8_t data[255];
 };
+
 } // namespace DriftPubSub
