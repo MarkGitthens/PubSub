@@ -16,7 +16,7 @@ namespace DriftPubSub {
 
 class UDPServerHandler {
 public:
-  UDPServerHandler(BrokerDB &broker, ThreadPool &threadPool) {
+  UDPServerHandler() {
     if ((sockfd_ = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
       perror("failed to create socket");
       exit(EXIT_FAILURE);

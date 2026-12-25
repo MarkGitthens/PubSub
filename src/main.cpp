@@ -10,7 +10,7 @@ int main() {
   DriftPubSub::BrokerDB brokerDB;
 
   //Starts our main network loop on the main thread for now
-  DriftPubSub::UDPServerHandler udpServer(brokerDB, threadPool);
+  DriftPubSub::UDPServerHandler udpServer;
 
   udpServer.mainConnectionLoop(brokerDB,threadPool);
 
