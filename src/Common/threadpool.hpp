@@ -28,6 +28,11 @@ public:
     }
   }
 
+  ThreadPool(const ThreadPool &) = delete;
+  ThreadPool &operator=(const ThreadPool &) = delete;
+  ThreadPool(ThreadPool &&) = delete;
+  ThreadPool &operator=(ThreadPool &&) = delete;
+
   template <class F, class... Args> 
   auto submit(F &&f, Args &&...args) {
 
@@ -37,26 +42,25 @@ public:
         std::bind(std::forward<F>(f), std::forward<Args>(args)...));
 
     std::future<result_type> result = task->get_future();
-    
+
     {
       std::lock_guard<std::mutex> lock(mutex_);
-      if(stop_)
+      if (stop_)
         throw std::runtime_error("ThreadPool stopping");
 
-        tasks_.emplace([task] {
-          try {
-            (*task)();
-          } catch(...) {
-            //exception already stored in future
-          }
-        });
+      tasks_.emplace([task] {
+        try {
+          (*task)();
+        } catch (...) {
+          // exception already stored in future
+        }
+      });
     }
 
     cv_.notify_one();
-  }
 
-  ThreadPool(const ThreadPool &) = delete;
-  ThreadPool &operator=(const ThreadPool &) = delete;
+    return result;
+  }
 
 private:
   void worker_loop() {
@@ -77,7 +81,7 @@ private:
       task();
     }
   }
-  
+
   void stop() {
     {
       std::lock_guard<std::mutex> lock(mutex_);
